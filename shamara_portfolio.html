@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shamara | L&D Consultant & Operations Coordinator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C1674A;
+    --terracotta-light: #D4856B;
+    --cream: #F5EFE4;
+    --warm-white: #FBF8F3;
+    --earth: #8B6F5E;
+    --dark-earth: #3D2B1F;
+    --sage: #7A8C6E;
+    --sand: #D4BFA8;
+    --text: #2C1810;
+    --text-light: #6B4F3E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px;
+    background: rgba(251, 248, 243, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(193, 103, 74, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--terracotta);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(193,103,74,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(122,140,110,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { max-width: 560px; animation: fadeUp 0.9s ease both; }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--terracotta);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.12;
+    color: var(--dark-earth);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--terracotta-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--terracotta);
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    border: 1.5px solid var(--terracotta);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--terracotta); color: white; transform: translateY(-2px); }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(61, 43, 31, 0.12);
+    max-width: 380px;
+    width: 100%;
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -8px; right: -8px;
+    width: 100%; height: 100%;
+    border: 2px solid var(--terracotta);
+    border-radius: 16px;
+    opacity: 0.3;
+    z-index: -1;
+  }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--terracotta);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .tools-label { font-size: 0.78rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool-tag {
+    background: var(--cream);
+    color: var(--earth);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--dark-earth);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+    margin-bottom: 60px;
+  }
+
+  /* ABOUT */
+  #about { background: var(--warm-white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 20px;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-text p strong { color: var(--dark-earth); font-weight: 500; }
+
+  .about-skills { }
+  .skill-category { margin-bottom: 32px; }
+  .skill-cat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    color: var(--earth);
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: 400;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--cream); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+  }
+
+  .project-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(61, 43, 31, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(61, 43, 31, 0.14); }
+
+  .project-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .project-category {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--dark-earth);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .project-org { font-size: 0.85rem; color: var(--earth); font-weight: 400; }
+
+  .project-body { padding: 20px 28px 28px; }
+
+  .project-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .project-impact {
+    background: var(--cream);
+    border-left: 3px solid var(--terracotta);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 20px;
+  }
+
+  .impact-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta); font-weight: 500; margin-bottom: 4px; }
+  .impact-text { font-size: 0.85rem; color: var(--dark-earth); font-weight: 500; }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag {
+    background: var(--cream);
+    color: var(--earth);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* RATE CARD */
+  #rates { background: var(--dark-earth); color: white; }
+
+  #rates .section-title { color: var(--cream); }
+  #rates .section-label { color: var(--terracotta-light); }
+  #rates .section-sub { color: var(--sand); }
+
+  .rates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .rate-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 36px 28px;
+    transition: background 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rate-card.featured {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+  }
+
+  .rate-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--terracotta);
+  }
+
+  .rate-card.featured::before { background: white; }
+
+  .rate-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+  .rate-card.featured:hover { background: var(--terracotta-light); }
+
+  .rate-icon { font-size: 1.8rem; margin-bottom: 16px; }
+
+  .rate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .rate-desc { font-size: 0.82rem; color: var(--sand); line-height: 1.6; margin-bottom: 24px; font-weight: 300; }
+  .rate-card.featured .rate-desc { color: rgba(255,255,255,0.85); }
+
+  .rate-pricing { margin-bottom: 24px; }
+  .rate-from { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sand); }
+  .rate-card.featured .rate-from { color: rgba(255,255,255,0.7); }
+  .rate-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: 700;
+  }
+  .rate-unit { font-size: 0.85rem; color: var(--sand); }
+  .rate-card.featured .rate-unit { color: rgba(255,255,255,0.7); }
+
+  .rate-includes { list-style: none; }
+  .rate-includes li {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.75);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: 300;
+  }
+  .rate-card.featured .rate-includes li { color: rgba(255,255,255,0.9); border-bottom-color: rgba(255,255,255,0.15); }
+  .rate-includes li::before { content: '→'; color: var(--terracotta-light); font-size: 0.75rem; margin-top: 1px; flex-shrink: 0; }
+  .rate-card.featured .rate-includes li::before { color: rgba(255,255,255,0.6); }
+
+  .engagement-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .engagement-opt {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .eng-type { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta-light); font-weight: 500; margin-bottom: 6px; }
+  .eng-desc { font-size: 0.85rem; color: var(--sand); font-weight: 300; }
+
+  /* CONTACT */
+  #contact { background: var(--warm-white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: var(--cream);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta); font-weight: 500; margin-bottom: 4px; }
+  .contact-detail-val { font-size: 0.92rem; color: var(--text-light); }
+
+  .contact-form { }
+  .form-group { margin-bottom: 20px; }
+  .form-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--earth); font-weight: 500; margin-bottom: 8px; display: block; }
+  .form-input, .form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--sand);
+    border-radius: 6px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--terracotta); }
+  .form-textarea { min-height: 120px; resize: vertical; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark-earth);
+    color: var(--sand);
+    text-align: center;
+    padding: 40px 60px;
+    font-size: 0.85rem;
+  }
+
+  footer span { color: var(--terracotta-light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px; height: 3px;
+    background: var(--terracotta);
+    margin-bottom: 20px;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    section { padding: 70px 24px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .rates-grid { grid-template-columns: 1fr; }
+    .engagement-options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Shamara</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#rates">Rates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Available for Freelance</span>
+    <h1>L&D Consultant &amp; <em>Operations</em> Coordinator</h1>
+    <p class="hero-desc">I help organizations build training ecosystems, streamline operations, and coordinate programs that deliver real results. 5+ years of hands-on experience in instructional design, program coordination, and systems improvement.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#rates" class="btn-secondary">See Rates</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Service Areas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">10+</span>
+          <span class="stat-label">Programs Built</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Industries Served</span>
+        </div>
+      </div>
+      <div class="tools-label">Core Tools</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Articulate 360</span>
+        <span class="tool-tag">Rise</span>
+        <span class="tool-tag">Camtasia</span>
+        <span class="tool-tag">SharePoint</span>
+        <span class="tool-tag">Canva</span>
+        <span class="tool-tag">LMS Admin</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <h2 class="section-title" style="margin-bottom:28px;">Turning Operational Knowledge into Learning That Sticks</h2>
+      <p>I am a Learning and Development and Operations professional with over <strong>5 years of experience</strong> designing training programs, coordinating multi-site programs, and building systems that help organizations run efficiently and grow confidently.</p>
+      <p>My background spans corporate, education, healthcare, and nonprofit environments. At <strong>New England Innovation Academy</strong>, I coordinated complex programs, managed stakeholder communications, and developed curriculum that served diverse learners. At <strong>Toyota Financial Services</strong>, I developed compliance training that met rigorous regulatory standards.</p>
+      <p>I bring a rare combination of <strong>strategic thinking and hands-on execution</strong>. I do not just design programs in theory — I build them, implement them, manage the systems behind them, and measure their impact.</p>
+      <p>Based in the Greater Boston area, open to remote engagements nationwide and relocation to the DMV and Atlanta markets.</p>
+    </div>
+    <div class="about-skills fade-in">
+      <div class="skill-category">
+        <div class="skill-cat-label">Training Development</div>
+        <div class="skill-list">
+          <span class="skill-chip">Articulate Rise</span>
+          <span class="skill-chip">Articulate Storyline</span>
+          <span class="skill-chip">Camtasia</span>
+          <span class="skill-chip">ADDIE Methodology</span>
+          <span class="skill-chip">Adult Learning Theory</span>
+          <span class="skill-chip">Curriculum Design</span>
+          <span class="skill-chip">Compliance Training</span>
+          <span class="skill-chip">Train-the-Trainer</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Operations & Coordination</div>
+        <div class="skill-list">
+          <span class="skill-chip">Program Coordination</span>
+          <span class="skill-chip">SharePoint</span>
+          <span class="skill-chip">LMS Administration</span>
+          <span class="skill-chip">Stakeholder Management</span>
+          <span class="skill-chip">CampBrain</span>
+          <span class="skill-chip">Magnus</span>
+          <span class="skill-chip">Process Improvement</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Design & Communication</div>
+        <div class="skill-list">
+          <span class="skill-chip">Canva</span>
+          <span class="skill-chip">Microsoft Office Suite</span>
+          <span class="skill-chip">Google Workspace</span>
+          <span class="skill-chip">Technical Writing</span>
+          <span class="skill-chip">Facilitation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <div class="divider"></div>
+  <h2 class="section-title">Projects & Systems Work</h2>
+  <p class="section-sub">A selection of programs built, systems improved, and operations transformed across industries.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-category">Compliance Training | Corporate</div>
+        <div class="project-title">Compliance Training Program Redesign</div>
+        <div class="project-org">Toyota Financial Services</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Developed and redesigned compliance training modules to meet updated regulatory requirements. Applied adult learning principles to convert dense policy content into engaging, scenario-based eLearning that improved knowledge retention and reduced completion time.</p>
+        <div class="project-impact">
+          <div class="impact-label">Key Outcome</div>
+          <div class="impact-text">Streamlined compliance content and improved learner engagement across multiple departments</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">eLearning</span>
+          <span class="project-tag">Compliance</span>
+          <span class="project-tag">ADDIE</span>
+          <span class="project-tag">LMS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-category">Onboarding & Program Ops | Education</div>
+        <div class="project-title">New Hire Onboarding System Build</div>
+        <div class="project-org">New England Innovation Academy</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Designed and implemented a structured onboarding program for new staff and faculty. Built facilitator guides, orientation schedules, and digital resource libraries. Coordinated logistics across departments and managed all communications for a seamless onboarding experience.</p>
+        <div class="project-impact">
+          <div class="impact-label">Key Outcome</div>
+          <div class="impact-text">Reduced onboarding inconsistency and created a repeatable, scalable system for new team members</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Onboarding</span>
+          <span class="project-tag">Program Design</span>
+          <span class="project-tag">Facilitation</span>
+          <span class="project-tag">Coordination</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-category">Curriculum Development | Education</div>
+        <div class="project-title">Camp Counselor Training Curriculum</div>
+        <div class="project-org">NEIA Summer Program</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Developed a full training curriculum for camp counselors covering youth development, safety protocols, communication strategies, and program delivery. Included facilitator guides, participant workbooks, and evaluation tools aligned to program goals.</p>
+        <div class="project-impact">
+          <div class="impact-label">Key Outcome</div>
+          <div class="impact-text">Created a comprehensive, reusable training library supporting consistent counselor performance</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Curriculum Design</span>
+          <span class="project-tag">Youth Development</span>
+          <span class="project-tag">Facilitation Guides</span>
+          <span class="project-tag">Evaluation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-category">Process Improvement | Operations</div>
+        <div class="project-title">International Student Tracking System</div>
+        <div class="project-org">New England Innovation Academy</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Identified gaps in international student onboarding and tracking processes and led a process improvement initiative to standardize workflows. Designed a centralized tracking system using SharePoint and developed documentation to support consistent implementation across teams.</p>
+        <div class="project-impact">
+          <div class="impact-label">Key Outcome</div>
+          <div class="impact-text">Eliminated manual tracking errors and created a single source of truth for international student data</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Process Improvement</span>
+          <span class="project-tag">SharePoint</span>
+          <span class="project-tag">Systems Design</span>
+          <span class="project-tag">Documentation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-category">Multi-Site Coordination | Nonprofit</div>
+        <div class="project-title">Multi-Site Program Coordination</div>
+        <div class="project-org">Butterfly Effects & Ridgeview</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Managed program logistics, scheduling, and communications across multiple sites simultaneously. Coordinated staff training, maintained compliance records, and served as the central point of contact for stakeholders across all locations.</p>
+        <div class="project-impact">
+          <div class="impact-label">Key Outcome</div>
+          <div class="impact-text">Improved cross-site communication and operational consistency through standardized systems and processes</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Multi-Site Ops</span>
+          <span class="project-tag">Stakeholder Mgmt</span>
+          <span class="project-tag">Compliance</span>
+          <span class="project-tag">Scheduling</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-category">LMS Administration | EdTech</div>
+        <div class="project-title">LMS Setup & Administration</div>
+        <div class="project-org">Multiple Organizations</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Managed end-to-end LMS administration across multiple platforms including course setup, user management, enrollment tracking, and reporting. Built learning paths, uploaded and maintained content, and generated stakeholder reports on training completion and engagement.</p>
+        <div class="project-impact">
+          <div class="impact-label">Key Outcome</div>
+          <div class="impact-text">Increased training visibility and reporting accuracy through organized LMS structure and consistent data hygiene</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">LMS Admin</span>
+          <span class="project-tag">Reporting</span>
+          <span class="project-tag">Course Setup</span>
+          <span class="project-tag">User Management</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="rates">
+  <div class="section-label">Services & Rates</div>
+  <div class="divider" style="background: var(--terracotta-light);"></div>
+  <h2 class="section-title">Transparent Pricing for Quality Work</h2>
+  <p class="section-sub">Available for hourly, project-based, and monthly retainer engagements. All rates are negotiable based on scope and timeline.</p>
+
+  <div class="rates-grid">
+    <div class="rate-card fade-in">
+      <div class="rate-icon">📋</div>
+      <div class="rate-title">Program & Operations Coordination</div>
+      <div class="rate-desc">For organizations that need operational support without a full-time hire. Coordination, logistics, and systems management.</div>
+      <div class="rate-pricing">
+        <div class="rate-from">Starting from</div>
+        <div class="rate-price">$45<span class="rate-unit">/hr</span></div>
+      </div>
+      <ul class="rate-includes">
+        <li>Multi-site program coordination</li>
+        <li>Onboarding process design</li>
+        <li>Scheduling and documentation</li>
+        <li>CRM and database management</li>
+        <li>Retainer: $1,500 to $2,500/mo</li>
+      </ul>
+    </div>
+
+    <div class="rate-card featured fade-in">
+      <div class="rate-icon">🎓</div>
+      <div class="rate-title">Training Development</div>
+      <div class="rate-desc">End-to-end eLearning and curriculum development. From needs analysis to final course delivery using industry-leading tools.</div>
+      <div class="rate-pricing">
+        <div class="rate-from">Starting from</div>
+        <div class="rate-price">$55<span class="rate-unit">/hr</span></div>
+      </div>
+      <ul class="rate-includes">
+        <li>eLearning development (Rise/Storyline)</li>
+        <li>Instructor-led training design</li>
+        <li>Compliance training builds</li>
+        <li>LMS admin retainer: $800 to $1,200/mo</li>
+        <li>Full course build: $1,200 to $3,000</li>
+      </ul>
+    </div>
+
+    <div class="rate-card fade-in">
+      <div class="rate-icon">🎤</div>
+      <div class="rate-title">Training Implementation & Facilitation</div>
+      <div class="rate-desc">For organizations launching new programs and needing expert facilitation, rollout support, and change communication.</div>
+      <div class="rate-pricing">
+        <div class="rate-from">Starting from</div>
+        <div class="rate-price">$65<span class="rate-unit">/hr</span></div>
+      </div>
+      <ul class="rate-includes">
+        <li>Train-the-trainer program delivery</li>
+        <li>Virtual and in-person facilitation</li>
+        <li>New hire orientation facilitation</li>
+        <li>Half-day workshop: $500 to $750</li>
+        <li>Full-day workshop: $1,000 to $1,500</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="engagement-options">
+    <div class="engagement-opt fade-in">
+      <div class="eng-type">Hourly</div>
+      <div class="eng-desc">Best for one-off tasks and small projects. Minimum 5 hours.</div>
+    </div>
+    <div class="engagement-opt fade-in">
+      <div class="eng-type">Project-Based</div>
+      <div class="eng-desc">Defined deliverables with clear scope. Scoped and quoted per project.</div>
+    </div>
+    <div class="engagement-opt fade-in">
+      <div class="eng-type">Monthly Retainer</div>
+      <div class="eng-desc">Ongoing coordination or L&D support. Minimum 30-day commitment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="divider"></div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p class="section-sub">Ready to build something great? Reach out to discuss your project, ask about availability, or request my full rate card.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-detail-label">Location</div>
+          <div class="contact-detail-val">Greater Boston, MA — Open to Remote Nationwide & Relocation to DMV / Atlanta</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-detail-label">Availability</div>
+          <div class="contact-detail-val">Available for project-based, hourly, and retainer engagements</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⚡</div>
+        <div>
+          <div class="contact-detail-label">Response Time</div>
+          <div class="contact-detail-val">Typically within 24 hours on business days</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🤝</div>
+        <div>
+          <div class="contact-detail-label">Industries Served</div>
+          <div class="contact-detail-val">Education, Healthcare, Corporate, Nonprofit, EdTech, Startups</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-in">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="Jane Smith">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Organization</label>
+        <input type="text" class="form-input" placeholder="Company or Organization">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="jane@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">What do you need help with?</label>
+        <textarea class="form-textarea" placeholder="Tell me about your project, timeline, and any specific needs..."></textarea>
+      </div>
+      <a href="mailto:your@email.com" class="btn-primary" style="width:100%; text-align:center; display:block;">Send Message</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Shamara &nbsp;|&nbsp; L&D Consultant & Operations Coordinator &nbsp;|&nbsp; Greater Boston, MA</p>
+  <p style="margin-top:8px; font-size:0.78rem; opacity:0.6;">Available for remote engagements nationwide &nbsp;<span>·</span>&nbsp; References available upon request</p>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--terracotta)' : '';
+    });
+  });
+</script>
+</body>
+</html>
